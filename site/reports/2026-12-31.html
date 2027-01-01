@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미국 저가주 거래량 Top 20 뉴스·공시 보고서</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --ink: #141922;
+      --muted: #5f6b7a;
+      --line: #dfe4ec;
+      --accent: #0f766e;
+      --accent-strong: #0b4f4a;
+      --gain: #047857;
+      --loss: #b91c1c;
+      --shadow: 0 18px 45px rgba(20, 25, 34, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 32px;
+      align-items: end;
+      padding: 72px max(24px, calc((100vw - 1120px) / 2)) 56px;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.9), rgba(20, 25, 34, 0.86)),
+        url("https://images.unsplash.com/photo-1642790551116-18e150f248e3?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+    h1 {
+      margin: 0;
+      font-size: 52px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 20px 0 0;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .hero-panel strong {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+    .primary-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .content-band {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .section-heading h2, .report-nav h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .report-list {
+      display: grid;
+      gap: 10px;
+    }
+    .report-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 72px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(20, 25, 34, 0.04);
+    }
+    .report-row small {
+      display: block;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .open-link {
+      color: var(--accent-strong);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .report-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 26px;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .report-nav {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(20, 25, 34, 0.04);
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .report-nav nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .report-nav nav a {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .report-nav nav a.active {
+      background: #e7f4f2;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+    .report-document {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .report-document h1 {
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .report-document h2 {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 24px;
+    }
+    .report-document h3 {
+      margin-top: 34px;
+      font-size: 20px;
+    }
+    .report-document p, .report-document li {
+      color: #273140;
+    }
+    .report-document table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 28px;
+      font-size: 14px;
+    }
+    .report-document th, .report-document td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .report-document th {
+      position: sticky;
+      top: 0;
+      background: #eef5f4;
+      color: #25313d;
+      font-weight: 800;
+    }
+    .report-document code {
+      background: #f0f3f7;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .positive {
+      color: #b91c1c;
+      font-weight: 800;
+    }
+    .negative {
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+    .filing-yes {
+      color: #b91c1c;
+      font-weight: 800;
+    }
+    .detail-link {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .detail-link:hover {
+      color: var(--accent-strong);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .table-wrap table {
+      margin: 0;
+      min-width: 860px;
+    }
+    @media (max-width: 820px) {
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-top: 52px;
+      }
+      h1 { font-size: 38px; }
+      .section-heading { display: block; }
+      .report-layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .report-nav {
+        position: static;
+      }
+      .report-document {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body class="report-page">
+  
+        <section class="report-layout">
+          <aside class="report-nav">
+            <a class="back-link" href="../index.html">전체 목록</a>
+            <h2>보고서 날짜</h2>
+            <nav><a class="active" href="2026-12-31.html">2026-12-31</a>
+<a class="" href="2026-12-30.html">2026-12-30</a>
+<a class="" href="2026-12-29.html">2026-12-29</a>
+<a class="" href="2026-12-28.html">2026-12-28</a>
+<a class="" href="2026-12-25.html">2026-12-25</a>
+<a class="" href="2026-12-24.html">2026-12-24</a>
+<a class="" href="2026-12-23.html">2026-12-23</a>
+<a class="" href="2026-12-21.html">2026-12-21</a>
+<a class="" href="2026-12-18.html">2026-12-18</a>
+<a class="" href="2026-12-17.html">2026-12-17</a>
+<a class="" href="2026-12-16.html">2026-12-16</a>
+<a class="" href="2026-12-15.html">2026-12-15</a>
+<a class="" href="2026-12-14.html">2026-12-14</a>
+<a class="" href="2026-12-11.html">2026-12-11</a>
+<a class="" href="2026-12-10.html">2026-12-10</a>
+<a class="" href="2026-12-09.html">2026-12-09</a>
+<a class="" href="2026-12-07.html">2026-12-07</a>
+<a class="" href="2026-12-04.html">2026-12-04</a>
+<a class="" href="2026-12-03.html">2026-12-03</a>
+<a class="" href="2026-12-02.html">2026-12-02</a>
+<a class="" href="2026-12-01.html">2026-12-01</a>
+<a class="" href="2026-11-27.html">2026-11-27</a>
+<a class="" href="2026-11-26.html">2026-11-26</a>
+<a class="" href="2026-11-25.html">2026-11-25</a>
+<a class="" href="2026-11-24.html">2026-11-24</a>
+<a class="" href="2026-11-23.html">2026-11-23</a>
+<a class="" href="2026-11-20.html">2026-11-20</a>
+<a class="" href="2026-11-19.html">2026-11-19</a>
+<a class="" href="2026-11-18.html">2026-11-18</a>
+<a class="" href="2026-11-17.html">2026-11-17</a>
+<a class="" href="2026-11-16.html">2026-11-16</a>
+<a class="" href="2026-11-13.html">2026-11-13</a>
+<a class="" href="2026-11-06.html">2026-11-06</a>
+<a class="" href="2026-11-05.html">2026-11-05</a>
+<a class="" href="2026-11-04.html">2026-11-04</a>
+<a class="" href="2026-11-03.html">2026-11-03</a>
+<a class="" href="2026-11-02.html">2026-11-02</a>
+<a class="" href="2026-10-30.html">2026-10-30</a>
+<a class="" href="2026-10-29.html">2026-10-29</a>
+<a class="" href="2026-10-28.html">2026-10-28</a>
+<a class="" href="2026-10-27.html">2026-10-27</a>
+<a class="" href="2026-10-26.html">2026-10-26</a>
+<a class="" href="2026-10-23.html">2026-10-23</a>
+<a class="" href="2026-10-22.html">2026-10-22</a>
+<a class="" href="2026-10-21.html">2026-10-21</a>
+<a class="" href="2026-10-20.html">2026-10-20</a>
+<a class="" href="2026-10-19.html">2026-10-19</a>
+<a class="" href="2026-10-16.html">2026-10-16</a>
+<a class="" href="2026-10-15.html">2026-10-15</a>
+<a class="" href="2026-10-14.html">2026-10-14</a>
+<a class="" href="2026-10-13.html">2026-10-13</a>
+<a class="" href="2026-10-12.html">2026-10-12</a>
+<a class="" href="2026-10-09.html">2026-10-09</a>
+<a class="" href="2026-10-08.html">2026-10-08</a>
+<a class="" href="2026-10-07.html">2026-10-07</a>
+<a class="" href="2026-10-06.html">2026-10-06</a>
+<a class="" href="2026-10-05.html">2026-10-05</a>
+<a class="" href="2026-10-02.html">2026-10-02</a>
+<a class="" href="2026-10-01.html">2026-10-01</a>
+<a class="" href="2026-09-30.html">2026-09-30</a>
+<a class="" href="2026-09-29.html">2026-09-29</a>
+<a class="" href="2026-09-28.html">2026-09-28</a>
+<a class="" href="2026-09-25.html">2026-09-25</a>
+<a class="" href="2026-09-24.html">2026-09-24</a>
+<a class="" href="2026-09-23.html">2026-09-23</a>
+<a class="" href="2026-09-22.html">2026-09-22</a>
+<a class="" href="2026-09-21.html">2026-09-21</a>
+<a class="" href="2026-09-18.html">2026-09-18</a>
+<a class="" href="2026-09-17.html">2026-09-17</a>
+<a class="" href="2026-09-16.html">2026-09-16</a>
+<a class="" href="2026-09-15.html">2026-09-15</a>
+<a class="" href="2026-09-14.html">2026-09-14</a>
+<a class="" href="2026-09-11.html">2026-09-11</a>
+<a class="" href="2026-09-10.html">2026-09-10</a>
+<a class="" href="2026-09-09.html">2026-09-09</a>
+<a class="" href="2026-09-08.html">2026-09-08</a>
+<a class="" href="2026-09-07.html">2026-09-07</a>
+<a class="" href="2026-09-04.html">2026-09-04</a>
+<a class="" href="2026-09-03.html">2026-09-03</a>
+<a class="" href="2026-09-02.html">2026-09-02</a>
+<a class="" href="2026-09-01.html">2026-09-01</a>
+<a class="" href="2026-08-31.html">2026-08-31</a>
+<a class="" href="2026-08-28.html">2026-08-28</a>
+<a class="" href="2026-08-27.html">2026-08-27</a>
+<a class="" href="2026-08-26.html">2026-08-26</a>
+<a class="" href="2026-08-25.html">2026-08-25</a>
+<a class="" href="2026-08-24.html">2026-08-24</a>
+<a class="" href="2026-08-21.html">2026-08-21</a>
+<a class="" href="2026-08-20.html">2026-08-20</a>
+<a class="" href="2026-08-19.html">2026-08-19</a>
+<a class="" href="2026-08-18.html">2026-08-18</a>
+<a class="" href="2026-08-17.html">2026-08-17</a>
+<a class="" href="2026-08-14.html">2026-08-14</a>
+<a class="" href="2026-08-13.html">2026-08-13</a>
+<a class="" href="2026-08-12.html">2026-08-12</a>
+<a class="" href="2026-08-11.html">2026-08-11</a>
+<a class="" href="2026-08-10.html">2026-08-10</a>
+<a class="" href="2026-08-07.html">2026-08-07</a>
+<a class="" href="2026-08-06.html">2026-08-06</a>
+<a class="" href="2026-08-05.html">2026-08-05</a>
+<a class="" href="2026-08-04.html">2026-08-04</a>
+<a class="" href="2026-08-03.html">2026-08-03</a>
+<a class="" href="2026-07-31.html">2026-07-31</a>
+<a class="" href="2026-07-30.html">2026-07-30</a>
+<a class="" href="2026-07-29.html">2026-07-29</a>
+<a class="" href="2026-07-28.html">2026-07-28</a>
+<a class="" href="2026-07-27.html">2026-07-27</a>
+<a class="" href="2026-07-24.html">2026-07-24</a>
+<a class="" href="2026-07-23.html">2026-07-23</a>
+<a class="" href="2026-07-22.html">2026-07-22</a>
+<a class="" href="2026-07-21.html">2026-07-21</a>
+<a class="" href="2026-07-20.html">2026-07-20</a>
+<a class="" href="2026-07-17.html">2026-07-17</a>
+<a class="" href="2026-07-16.html">2026-07-16</a>
+<a class="" href="2026-07-15.html">2026-07-15</a>
+<a class="" href="2026-07-14.html">2026-07-14</a>
+<a class="" href="2026-07-13.html">2026-07-13</a>
+<a class="" href="2026-07-10.html">2026-07-10</a>
+<a class="" href="2026-07-09.html">2026-07-09</a>
+<a class="" href="2026-07-08.html">2026-07-08</a>
+<a class="" href="2026-07-07.html">2026-07-07</a>
+<a class="" href="2026-07-06.html">2026-07-06</a>
+<a class="" href="2026-07-03.html">2026-07-03</a>
+<a class="" href="2026-07-02.html">2026-07-02</a>
+<a class="" href="2026-07-01.html">2026-07-01</a>
+<a class="" href="2026-06-30.html">2026-06-30</a>
+<a class="" href="2026-06-29.html">2026-06-29</a>
+<a class="" href="2026-06-26.html">2026-06-26</a>
+<a class="" href="2026-06-25.html">2026-06-25</a>
+<a class="" href="2026-06-24.html">2026-06-24</a>
+<a class="" href="2026-06-23.html">2026-06-23</a>
+<a class="" href="2026-06-22.html">2026-06-22</a>
+<a class="" href="2026-06-19.html">2026-06-19</a>
+<a class="" href="2026-06-18.html">2026-06-18</a>
+<a class="" href="2026-06-17.html">2026-06-17</a>
+<a class="" href="2026-06-16.html">2026-06-16</a>
+<a class="" href="2026-06-15.html">2026-06-15</a>
+<a class="" href="2026-06-12.html">2026-06-12</a>
+<a class="" href="2026-06-11.html">2026-06-11</a>
+<a class="" href="2026-06-10.html">2026-06-10</a>
+<a class="" href="2026-06-09.html">2026-06-09</a>
+<a class="" href="2026-06-08.html">2026-06-08</a>
+<a class="" href="2026-06-05.html">2026-06-05</a>
+<a class="" href="2026-06-04.html">2026-06-04</a>
+<a class="" href="2026-06-03.html">2026-06-03</a>
+<a class="" href="2026-06-02.html">2026-06-02</a>
+<a class="" href="2026-06-01.html">2026-06-01</a>
+<a class="" href="2026-05-29.html">2026-05-29</a>
+<a class="" href="2026-05-28.html">2026-05-28</a>
+<a class="" href="2026-05-27.html">2026-05-27</a>
+<a class="" href="2026-05-26.html">2026-05-26</a>
+<a class="" href="2026-05-25.html">2026-05-25</a>
+<a class="" href="2026-05-22.html">2026-05-22</a>
+<a class="" href="2026-05-21.html">2026-05-21</a>
+<a class="" href="2026-05-20.html">2026-05-20</a>
+<a class="" href="2026-05-19.html">2026-05-19</a>
+<a class="" href="2026-05-18.html">2026-05-18</a>
+<a class="" href="2026-05-15.html">2026-05-15</a>
+<a class="" href="2026-05-14.html">2026-05-14</a>
+<a class="" href="2026-05-13.html">2026-05-13</a>
+<a class="" href="2026-05-12.html">2026-05-12</a>
+<a class="" href="2026-05-11.html">2026-05-11</a>
+<a class="" href="2026-05-08.html">2026-05-08</a></nav>
+          </aside>
+          <article class="report-document">
+            <h1>미국 저가주 거래량 Top 20 뉴스·공시 보고서</h1>
+<ul>
+<li>기준 거래일: 2026-12-31</li>
+<li>생성 시각: 2027-01-02 00:39:35 KST</li>
+<li>선정 기준: 미국 정규장 종가 1달러 이상 10달러 이하, 거래량 많은 순</li>
+<li>뉴스/공시 조회 범위: 최근 5일</li>
+</ul>
+<h2>Top 20 요약</h2>
+<div class="table-wrap"><table><thead><tr><th>순위</th><th>티커</th><th>회사</th><th>종가</th><th>거래량</th><th>변동률</th><th>최근 뉴스</th><th>실적/공시</th></tr></thead><tbody><tr><td class="">1</td><td class="">COPR</td><td class=""><a class="detail-link" href="#stock-copr">Idaho Copper Corporation</a></td><td class="">$1.55</td><td class="">138,197,500</td><td class="positive"><span class="positive">+153.27%</span></td><td class="">3</td><td class=""><a class="detail-link" href="#stock-copr">없음</a></td></tr><tr><td class="">2</td><td class="">VIVK</td><td class=""><a class="detail-link" href="#stock-vivk">Vivakor Inc.</a></td><td class="">$1.03</td><td class="">128,378,047</td><td class="positive"><span class="positive">+84.26%</span></td><td class="">0</td><td class=""><a class="detail-link" href="#stock-vivk">없음</a></td></tr><tr><td class="">3</td><td class="">WNW</td><td class=""><a class="detail-link" href="#stock-wnw">Meiwu Technology Company Limited</a></td><td class="">$5.25</td><td class="">85,596,559</td><td class="positive"><span class="positive">+763.34%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-wnw">없음</a></td></tr><tr><td class="">4</td><td class="">OPEN</td><td class=""><a class="detail-link" href="#stock-open">Opendoor Technologies Inc</a></td><td class="">$1.14</td><td class="">58,297,211</td><td class="positive"><span class="positive">+0.00%</span></td><td class="">3</td><td class=""><a class="detail-link" href="#stock-open">없음</a></td></tr><tr><td class="">5</td><td class="">GRAB</td><td class=""><a class="detail-link" href="#stock-grab">Grab Holdings Limited Class A</a></td><td class="">$2.66</td><td class="">55,175,061</td><td class="positive"><span class="positive">+1.92%</span></td><td class="">0</td><td class=""><a class="detail-link" href="#stock-grab">없음</a></td></tr><tr><td class="">6</td><td class="">USAR</td><td class=""><a class="detail-link" href="#stock-usar">USA Rare Earth Inc. Class A</a></td><td class="">$6.45</td><td class="">52,673,539</td><td class="negative"><span class="negative">-2.71%</span></td><td class="">1</td><td class=""><a class="detail-link" href="#stock-usar">없음</a></td></tr><tr><td class="">7</td><td class="">PLUG</td><td class=""><a class="detail-link" href="#stock-plug">Plug Power Inc.</a></td><td class="">$1.04</td><td class="">45,318,357</td><td class="negative"><span class="negative">-1.89%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-plug">없음</a></td></tr><tr><td class="">8</td><td class="">STLA</td><td class=""><a class="detail-link" href="#stock-stla">Stellantis N.V. Common Shares</a></td><td class="">$3.00</td><td class="">42,566,481</td><td class="negative"><span class="negative">-0.99%</span></td><td class="">0</td><td class=""><a class="detail-link" href="#stock-stla">없음</a></td></tr><tr><td class="">9</td><td class="">CRML</td><td class=""><a class="detail-link" href="#stock-crml">Critical Metals Corp.</a></td><td class="">$3.73</td><td class="">42,281,448</td><td class="positive"><span class="positive">+2.89%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-crml">없음</a></td></tr><tr><td class="">10</td><td class="">RIG</td><td class=""><a class="detail-link" href="#stock-rig">Transocean Ltd (Switzerland)</a></td><td class="">$4.71</td><td class="">38,545,400</td><td class="positive"><span class="positive">+1.51%</span></td><td class="">1</td><td class=""><a class="detail-link" href="#stock-rig">없음</a></td></tr><tr><td class="">11</td><td class="">NIO</td><td class=""><a class="detail-link" href="#stock-nio">NIO Inc. American depositary shares each representing one Class A ordinary share</a></td><td class="">$2.53</td><td class="">37,690,780</td><td class="positive"><span class="positive">+1.20%</span></td><td class="">0</td><td class=""><a class="detail-link" href="#stock-nio">없음</a></td></tr><tr><td class="">12</td><td class="">APVO</td><td class=""><a class="detail-link" href="#stock-apvo">Aptevo Therapeutics Inc.</a></td><td class="">$2.53</td><td class="">37,410,358</td><td class="positive"><span class="positive">+81.36%</span></td><td class="">2</td><td class=""><a class="detail-link" href="#stock-apvo">없음</a></td></tr><tr><td class="">13</td><td class="">JBLU</td><td class=""><a class="detail-link" href="#stock-jblu">JetBlue Airways Corporation</a></td><td class="">$2.91</td><td class="">36,903,446</td><td class="negative"><span class="negative">-13.13%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-jblu">없음</a></td></tr><tr><td class="">14</td><td class="">ONDS</td><td class=""><a class="detail-link" href="#stock-onds">Ondas Inc.</a></td><td class="">$4.83</td><td class="">35,966,737</td><td class="negative"><span class="negative">-1.23%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-onds">없음</a></td></tr><tr><td class="">15</td><td class="">DFLI</td><td class=""><a class="detail-link" href="#stock-dfli">Dragonfly Energy Holdings Corp. (NV)</a></td><td class="">$5.15</td><td class="">34,907,538</td><td class="positive"><span class="positive">+28.75%</span></td><td class="">0</td><td class=""><a class="detail-link" href="#stock-dfli">없음</a></td></tr><tr><td class="">16</td><td class="">CCC</td><td class=""><a class="detail-link" href="#stock-ccc">CCC Intelligent Solutions Holdings Inc.</a></td><td class="">$7.76</td><td class="">34,834,630</td><td class="positive"><span class="positive">+0.26%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-ccc">없음</a></td></tr><tr><td class="">17</td><td class="">CIFR</td><td class=""><a class="detail-link" href="#stock-cifr">Cipher Digital Inc.</a></td><td class="">$6.22</td><td class="">34,823,493</td><td class="negative"><span class="negative">-2.96%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-cifr">없음</a></td></tr><tr><td class="">18</td><td class="">WULF</td><td class=""><a class="detail-link" href="#stock-wulf">TeraWulf Inc.</a></td><td class="">$9.54</td><td class="">34,552,769</td><td class="negative"><span class="negative">-2.55%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-wulf">없음</a></td></tr><tr><td class="">19</td><td class="">SNAP</td><td class=""><a class="detail-link" href="#stock-snap">Snap Inc. Class A</a></td><td class="">$5.66</td><td class="">33,068,228</td><td class="negative"><span class="negative">-4.07%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-snap">없음</a></td></tr><tr><td class="">20</td><td class="">AGNC</td><td class=""><a class="detail-link" href="#stock-agnc">AGNC Investment Corp.</a></td><td class="">$7.89</td><td class="">31,075,171</td><td class="positive"><span class="positive">+0.13%</span></td><td class="">4</td><td class=""><a class="detail-link" href="#stock-agnc">없음</a></td></tr></tbody></table></div>
+<h2>회사별 상세</h2>
+<h3 id="stock-copr">1. Idaho Copper Corporation (COPR)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Basic Materials / Metal Mining</li>
+<li>종가: $1.55</li>
+<li>거래량: 138,197,500</li>
+<li>변동률: <span class="positive">+153.27%</span></li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Idaho Copper Corporation는 Basic Materials 섹터의 Metal Mining 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 01:26 | Benzinga | <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcVRibHhrVWxvNUdDNkM1WmN2NWZZYzF3Nld2UUk1S2p2UTlSYXBaUEllQkZvM1U1dFdLNFhqeU82bE94YmpKZ2t0YnVnbUp1emVOQWVGRkc4Sk9ndjRISmpwMGY3MnB1MjVLUTQxclZRSTY0N2JlR1I2S1ZwdVg5TE9uVnhBcVVqZzVUWThITDU5Mzh3RVROTURkNzJVTzdPNEZBRjZHUlRYeENPRy1SQVFVZThCUFM4aVhOeEhmMTRRVWZCUU13WXQ2OUlQVWVBNzhMcA?oc=5" target="_blank" rel="noopener">Idaho Copper Stock Explodes Higher As Trump’s Import Tariffs Fuel Copper Rally - Benzinga</a> - 요약: 제목: Idaho Copper Stock Explodes Higher As Trump’s Import Tariffs Fuel Copper Rally - Benzinga 요약 후보: Idaho Copper Corporation 관련 기사로, Benzinga</li>
+<li>2026-12-28 19:01 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9neEZ1YWhkWlNtVGlhYUc4Z2staU95QXFiMWxiMHdFcDlWSllsTnVIVHdKaWUzWUQtRzVydU1hc2F2WFBlLXFnUDQ4OTZZRVpLQ19JcQ?oc=5" target="_blank" rel="noopener">COPR-WT Interactive Stock Chart \| Idaho Copper Corporation Stock - Yahoo Finance - Yahoo! Finance Canada</a> - 요약: 제목: COPR-WT Interactive Stock Chart \| Idaho Copper Corporation Stock - Yahoo Finance - Yahoo! Finance Canada 요약 후보: Idaho Copper Corporation 관련 기사로, Yahoo! Finance Canada</li>
+<li>2026-12-28 17:10 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE5JMEx5Z2ZzdGhiRHBoZnRqRmdzc0R0enI2N2dvZHFrUklSektlZlc5V1ItZ1MzTldMM0d3SVpsMXVVX0w4MGFNZ2NiSFd1Z01xOUs4SUduRQ?oc=5" target="_blank" rel="noopener">Price Performance - Yahoo! Finance Canada</a> - 요약: 제목: Price Performance - Yahoo! Finance Canada 요약 후보: Idaho Copper Corporation 관련 기사로, Yahoo! Finance Canada</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-vivk">2. Vivakor Inc. (VIVK)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Utilities / Environmental Services</li>
+<li>종가: $1.03</li>
+<li>거래량: 128,378,047</li>
+<li>변동률: <span class="positive">+84.26%</span></li>
+<li>웹사이트: https://www.vivakor.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Vivakor Inc.는 Utilities 섹터의 Environmental Services 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>최근 5일 내 확인된 뉴스 없음 또는 뉴스 수집 실패</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-wnw">3. Meiwu Technology Company Limited (WNW)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Consumer Discretionary / Package Goods/Cosmetics</li>
+<li>종가: $5.25</li>
+<li>거래량: 85,596,559</li>
+<li>변동률: <span class="positive">+763.34%</span></li>
+<li>웹사이트: https://www.wnw108.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Meiwu Technology Company Limited는 Consumer Discretionary 섹터의 Package Goods/Cosmetics 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 23:40 | Traders Union | <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBJNmpVV21RbUtzTFd2VnZkUVpiR3Y2TnRDcy04MEtkVnFQVndub2xHcTc0M0lCOWpjZmtCV2hBZk1CSnlqcEFQX1VsMlByTVZoajBaRXozU0VNbkRJWlRWZ0l0Zk1EU295UkEyVzVXWFJyY1BPSnFWM2xn?oc=5" target="_blank" rel="noopener">Meiwu Technology Company Limited Stock Price Prediction: Today, Tomorrow, Next Week (WNW) - Traders Union</a> - 요약: 제목: Meiwu Technology Company Limited Stock Price Prediction: Today, Tomorrow, Next Week (WNW) - Traders Union 요약 후보: Meiwu Technology Company Limited 관련 기사로, Traders Union</li>
+<li>2027-01-01 05:20 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5ZTmxEaDNQOGNzUS1jQUMyOVl0dnVKd2NaaThuRnB5bkFuR2ZmQ0o3VzNhVkFFbzZ3VF9HUXRRNzI3NXdjRXNHcC1LcVR0S1ZGcUwzUE4zSlBkVE1lUWZaMUxzbw?oc=5" target="_blank" rel="noopener">MU Dec 2026 700.000 call (MU261231C00700000) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</a> - 요약: 제목: MU Dec 2026 700.000 call (MU261231C00700000) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada 요약 후보: Meiwu Technology Company Limited 관련 기사로, Yahoo! Finance Canada</li>
+<li>2027-01-01 10:56 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PWGk5TmJveWszNnhtTkQtX24xM0Y5VlI2UmEzVzFMMlVfZS1wcTdMam9KSlRVTHFhd05wU1RkX2Z0MnlxbEpZV09pTVN1M0RpV291bUt1blFNU3ZYeHBxdndXYV95UQ?oc=5" target="_blank" rel="noopener">NVDA Jan 2027 138.000 call (NVDA270104C00138000) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</a> - 요약: 제목: NVDA Jan 2027 138.000 call (NVDA270104C00138000) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada 요약 후보: Meiwu Technology Company Limited 관련 기사로, Yahoo! Finance Canada</li>
+<li>2027-01-01 09:21 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5TLVRtMjFYcW4wLVhtZGpuQ2VxZUR2M0M0UkZYN0ZDM3kteV94MWxic1VRb2ZhZGxBaVlLTmE4cE5BODc2SHdMakpnNkdJTGJpZGczME5uLV9nU3Q4TFMzZ1ItaGUxRjFDS28w?oc=5" target="_blank" rel="noopener">Stock Splits Calendar for: - Yahoo! Finance Canada</a> - 요약: 제목: Stock Splits Calendar for: - Yahoo! Finance Canada 요약 후보: Meiwu Technology Company Limited 관련 기사로, Yahoo! Finance Canada</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-open">4. Opendoor Technologies Inc (OPEN)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Finance / Real Estate</li>
+<li>종가: $1.14</li>
+<li>거래량: 58,297,211</li>
+<li>변동률: <span class="positive">+0.00%</span></li>
+<li>웹사이트: https://www.opendoor.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Opendoor Technologies Inc는 Finance 섹터의 Real Estate 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-29 22:21 | TradingView | <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTGlINFV2RUlsdkxHWHhudW42enlleW5yRkxwSGRWUDVZYUYtZFZ3dkZZQW5mMS1lZUtPeE1rX3BNRnFYWVM3ZE9FbmlYMGdDTV9VYldqOUIybmViUThaOEh2R0FrRW9pZUUwN3p6QktNMDY2SngwNEJjdVAtLWktR0ZuWEhubHJtOGJRRklMc0NzUjdtWkI2OVF6QW1tdU9WN1ZKUFJ0ZUtVM0VFTmxUVWVmQVRvNHZCbXNTVm93X0NkQQ?oc=5" target="_blank" rel="noopener">Can OPEN&#x27;s Home Acquisition Surge Drive an Earnings Recovery in 2027? - TradingView</a> - 요약: 제목: Can OPEN&#x27;s Home Acquisition Surge Drive an Earnings Recovery in 2027? - TradingView 요약 후보: Opendoor Technologies Inc 관련 기사로, TradingView</li>
+<li>2026-12-29 20:52 | StockTitan | <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPV1J0QTc2ZWJKZm1BbkZxeVJESzlmZEQwU01rRTk1MXZneXVDSFNRX1JqOVhXY0swUmhKdkN0YWpCRm5jVFJjTUhJdG0wYlB4S0FTak9uRUJLZTJkZnd0LVRRYmpWT2kxUXZDenlVRzJRNHVXbnZwN1gwSEZ0dk1UQ3JhN0pJdmFuRE5jY0JudWdGSDlKMlN1bWlEd2tVZGQtS2pYa0F3V2U4dGc4TmpCUHE5WXoxOXgzVno0VmU1RnNzOW1qdjh5MTBkbw?oc=5" target="_blank" rel="noopener">Opendoor Technologies Inc. Initial Statement of Beneficial Ownership - StockTitan</a> - 요약: 제목: Opendoor Technologies Inc. Initial Statement of Beneficial Ownership - StockTitan 요약 후보: Opendoor Technologies Inc 관련 기사로, StockTitan</li>
+<li>2026-12-31 03:23 | Kalkine Media | <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNMEZ6aDR3MGtjeGhuOVhSWEhDUGowZENIOHc0VEh5cTBodXRBaUpyUGVIbllHdktQcnNyUkRaZDBZck50TEp2WF9IYUV2WnZ1TVNlVDVUbDdqT00wdW9IejZTcG9iSWU3LVZyczV3U2lUTUdZMXMtSDZ6M193WERBd2VHUDRKUHFBMGE2MGttUTBES09Yd3Q5YzA0SnBYSERHbC1kTkYtUDAtRmxzS2swcVhsWnRLbjBoM2c?oc=5" target="_blank" rel="noopener">Opendoor Technologies (NASDAQ:OPEN) Slips Further As A Brutal Year Nears Its End - Kalkine Media</a> - 요약: 제목: Opendoor Technologies (NASDAQ:OPEN) Slips Further As A Brutal Year Nears Its End - Kalkine Media 요약 후보: Opendoor Technologies Inc 관련 기사로, Kalkine Media</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-grab">5. Grab Holdings Limited Class A (GRAB)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Consumer Discretionary / Business Services</li>
+<li>종가: $2.66</li>
+<li>거래량: 55,175,061</li>
+<li>변동률: <span class="positive">+1.92%</span></li>
+<li>웹사이트: https://www.grab.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Grab Holdings Limited Class A는 Consumer Discretionary 섹터의 Business Services 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>최근 5일 내 확인된 뉴스 없음 또는 뉴스 수집 실패</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-usar">6. USA Rare Earth Inc. Class A (USAR)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Basic Materials / Metal Mining</li>
+<li>종가: $6.45</li>
+<li>거래량: 52,673,539</li>
+<li>변동률: <span class="negative">-2.71%</span></li>
+<li>웹사이트: https://www.usare.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>USA Rare Earth Inc. Class A는 Basic Materials 섹터의 Metal Mining 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-29 16:53 | Pluang | <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNckw2NlJlYmZsMzFIZ3RCRVJQeDJqQktFNjM0b2dZYXQ1V3pjY2RzN0J1a1FzTi1HQ0Z4SnJoWFZwMXR3ZGtwMDhZMWgtQU16ZU91N3R1OGdKaXNwU2xCTFZZT0RQZEdhY2lPSkNHN18xdlQ4UHpIaE9SemJvRjIxNVZpQ1YyZWFWaVhwODQ1cF9IX1NB?oc=5" target="_blank" rel="noopener">Anglo American will keep Los Bronces shut until... - Pluang</a> - 요약: 제목: Anglo American will keep Los Bronces shut until... - Pluang 요약 후보: USA Rare Earth Inc. Class A 관련 기사로, Pluang</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-plug">7. Plug Power Inc. (PLUG)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Energy / Industrial Machinery/Components</li>
+<li>종가: $1.04</li>
+<li>거래량: 45,318,357</li>
+<li>변동률: <span class="negative">-1.89%</span></li>
+<li>웹사이트: https://www.plugpower.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Plug Power Inc.는 Energy 섹터의 Industrial Machinery/Components 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 22:00 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOOHN6VDdzS1N3a3JpREdXSURXdHBKMTZmaVRYOEFlUjFjWERXZTZNZl9QY1I2R2JINFpCNEgzQmx2UU1LRW1nX2hIOF9MYVc5VVZuX042b0dvVkIxRFV0NE5RN1NGQ1dMaUtyR2VNSFc5NVFiUW10YlZkLU1xbHBvZnpfMA?oc=5" target="_blank" rel="noopener">Plug Power, Inc. (PLUG) Is a Trending Stock: Facts to Know Before Betting on It - Yahoo! Finance Canada</a> - 요약: 제목: Plug Power, Inc. (PLUG) Is a Trending Stock: Facts to Know Before Betting on It - Yahoo! Finance Canada 요약 후보: Plug Power Inc. 관련 기사로, Yahoo! Finance Canada</li>
+<li>2027-01-01 07:26 | MarketWatch | <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMVVrTHdRa3U0Sk4wRVJPd3h4aDlZTWsyUTgxMk1aWldIWS15TjlYcVVmWnA3TGJFTE82TEthVkNqcVBRcDdOSTJ6NzF0YVJSUk5BR3FOZEt5VVVzM0V3RWFlZUppNXFIa2JOakdCWkUzS044clFrN1JnZUhnTFhWT1lYR1VEcVhCTEZDdDBqZVNPMUhFV3pJMktoeUE5RnJWLUlhMnY1SC0yU3hvRGx3d3F6Y2M4TGNCTTBmNEVlOHItN0h5VHFTZXRhYmR2QmVyTnVBNVBuTzAwR2NsRl9zS3JLN0Y?oc=5" target="_blank" rel="noopener">Plug Power Inc. stock underperforms Thursday when compared to competitors - MarketWatch</a> - 요약: 제목: Plug Power Inc. stock underperforms Thursday when compared to competitors - MarketWatch 요약 후보: Plug Power Inc. 관련 기사로, MarketWatch</li>
+<li>2027-01-01 03:58 | 24/7 Wall St. | <a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxQU0dTMGV6REpMc2R5dkVnanB1RDNjNFNXdVNwUnQzSVRTWnF0bnRhS2pnM3hDWGxHZWN5dTlOZVNpd3A4YURzME1BdVowR1BXc2h3ZnV1MUVVS3pxem1sZWlzaG9LX2RMeGlVaUlwTGJZVHJBcHN0U1JscnFucElFdm5oV0k1N1VrZVV2R1VrZm9pamk1eHVZUGJHSGNHNDdxNkdYcnZiM2d4LThRZWsxOWNMVjk4MzJENExMLTVsRkFiSExDQ1RmSkp2Yk02YWdVODIzbnQ0cTE5S0dfMnVWelFFd3g3dkZhVlRBMVhYWVFjRTVnNEdxOGJn?oc=5" target="_blank" rel="noopener">Plug Power Is Sliding 5% Today and Has Lost 49% in 2026 as It Hovers Near $1. What Will It Take to Get PLUG Stock Back to $1.50? - 24/7 Wall St.</a> - 요약: 제목: Plug Power Is Sliding 5% Today and Has Lost 49% in 2026 as It Hovers Near $1. What Will It Take to Get PLUG Stock Back to $1.50? - 24/7 Wall St. 요약 후보: Plug Power Inc. 관련 기사로, 24/7 Wall St.</li>
+<li>2027-01-01 10:24 | Stocktwits | <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNaFV1T1N6ME9QcDBLTGFVZG92WFU2V1lyWnJzRXdmVVVOdl9aSWJ2NVpSZnNqdm9EUkZiUWNQT3BxclFXbTRCME44N2I4N3FIam5Xb1FfWnVaeUhZU1NuNS1BY25yNnVhZ001X0N0UGViRnRXTTZrQm96Wmt5NmM5NmZ0X2hMWnhSamRtOVU3NWtNWU5YdFlEOW93NExoMW93OVJxVWhqckluaXhadVlyNWhwWFlCejA?oc=5" target="_blank" rel="noopener">Why Did SOFI, PLUG, ASTS Stocks Plunge To 52-Week Lows? - Stocktwits</a> - 요약: 제목: Why Did SOFI, PLUG, ASTS Stocks Plunge To 52-Week Lows? - Stocktwits 요약 후보: Plug Power Inc. 관련 기사로, Stocktwits</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-stla">8. Stellantis N.V. Common Shares (STLA)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Industrials / Auto Manufacturing</li>
+<li>종가: $3.00</li>
+<li>거래량: 42,566,481</li>
+<li>변동률: <span class="negative">-0.99%</span></li>
+<li>웹사이트: https://www.stellantis.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Stellantis N.V. Common Shares는 Industrials 섹터의 Auto Manufacturing 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>최근 5일 내 확인된 뉴스 없음 또는 뉴스 수집 실패</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-crml">9. Critical Metals Corp. (CRML)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Basic Materials / Metal Mining</li>
+<li>종가: $3.73</li>
+<li>거래량: 42,281,448</li>
+<li>변동률: <span class="positive">+2.89%</span></li>
+<li>웹사이트: https://www.criticalmetalscorp.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Critical Metals Corp.는 Basic Materials 섹터의 Metal Mining 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-31 18:07 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOWmVvaV8wNlB1c1FjaEZYRXF2UWtNSm5UemRYUmU2YXhKYl8xQTh2WGxHdXRfR2tnN2s5SFlqZ0sxa1l6OXZyV0NMNWM0YUNmeFYycFliYU1NdDQ5ajJCX1JuMktoOElyNmt2Tmx1a3FLZmdyQlh1RW5NY0NWM05XOU9UcHBTRk5lcGNhRmQwSHpqb3ZoVThsRjBOOWhjMldtcWtHS093?oc=5" target="_blank" rel="noopener">What Does Critical Metals (CRML) Control Of Tanbreez Mean After Greenland&#x27;s Ruling? - Yahoo Finance</a> - 요약: 제목: What Does Critical Metals (CRML) Control Of Tanbreez Mean After Greenland&#x27;s Ruling? - Yahoo Finance 요약 후보: Critical Metals Corp. 관련 기사로, Yahoo Finance</li>
+<li>2026-12-31 03:52 | 24/7 Wall St. | <a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxPN3ZRdnNNR3VibXNUU2hLcHBxdktoSTZNeU9NbGZEUDVDZU9aOEprVWFKd0JpOUhxVmpITGZQRGItQ1dKWFJPeDkxVDBTNmk5UTRxWkRCeTVkN3pVNnlTN3k5bEEyOUo0S1ZjbGFtR2VfZFZUSlAtSVp0UWRYYlU0STgtRlJlNndqeWRVdzNBd05UdHZyVTVzMEt4LUFfLVpqLWNtbkxKaWtXaHBqNTdwM1N5VUdYLTF1SHRaRm5YNzhGbWM4ZlZWaWR3X1NUdmdBVlI5eU5rVUprSGF0SVlXcWN6MktUX0RtU2pxQ1l6QlFIbUdJUHpZRw?oc=5" target="_blank" rel="noopener">Critical Metals Is Sliding 6% Today, Giving Back Part of a 56% Weekly Surge on China Rare-Earth Fears. Can CRML Hit $5 by 2027? - 24/7 Wall St.</a> - 요약: 제목: Critical Metals Is Sliding 6% Today, Giving Back Part of a 56% Weekly Surge on China Rare-Earth Fears. Can CRML Hit $5 by 2027? - 24/7 Wall St. 요약 후보: Critical Metals Corp. 관련 기사로, 24/7 Wall St.</li>
+<li>2026-12-30 23:31 | Seeking Alpha | <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNdlkwQUttT0g3MzRES0FYWDRTWkRYbXlBcWFRNUxfV2s5LTUzMFFiSFZncGNvc0dTS3dlbUI4THF4cl9Zb0pWVGNBNEpyNzBMcWdreHhRYk1LYnU0TGVLcUhpRXpZZ1p2TDNaaDM4VmtZakFtUU52bngzd1RJWUg3Q0QtVHRIZmZQVlRxYThLR3ZqclN0?oc=5" target="_blank" rel="noopener">Critical Metals Corp.: Catalysts Abound (As Do Risks) - Seeking Alpha</a> - 요약: 제목: Critical Metals Corp.: Catalysts Abound (As Do Risks) - Seeking Alpha 요약 후보: Critical Metals Corp. 관련 기사로, Seeking Alpha</li>
+<li>2026-12-30 01:43 | The Motley Fool | <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxObXoyVGVUb0t4bWdXcUtkc1pCUllpWkJhaW1zaVh6R09uUDlWTE40bFVoUzhad3hKUzZuVE5WSW00YmxIZXA0Rk42U2VCYk96Wkc5cnlEZnl2YW85X0ljTEl6QWtQempWdkJwTXItNGhSSTg2TE1jVHdYT3ZjN2xaV1JFVHVhcnZwOW1aM1pCMA?oc=5" target="_blank" rel="noopener">Why Critical Metals Stock Popped on Tuesday - The Motley Fool</a> - 요약: 제목: Why Critical Metals Stock Popped on Tuesday - The Motley Fool 요약 후보: Critical Metals Corp. 관련 기사로, The Motley Fool</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-rig">10. Transocean Ltd (Switzerland) (RIG)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Energy / Oil &amp; Gas Production</li>
+<li>종가: $4.71</li>
+<li>거래량: 38,545,400</li>
+<li>변동률: <span class="positive">+1.51%</span></li>
+<li>웹사이트: https://www.deepwater.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Transocean Ltd (Switzerland)는 Energy 섹터의 Oil &amp; Gas Production 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-31 16:20 | TradingView | <a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxPYVMtLVFpS1FSTkZiX0tkbm52VlI0b2FSREo3N053RTJUeTRUeU05MTV0blFvbGdlUDVTaG5tTFc2eXlLWV8yM3VLa2VpcHBJWk03VUdrSm80ZWRZTnlQbEFBZVY2dmdaV0FpQnp1MXlmOGE1VE9Cd3Vma05UMW9QMWlRTmNmV2RvWk1LcWZrYkM0RW1hZUJiWlpYcUNtcngzMmhidkpXSFd4M0tBY1JrZGQ3ckZyUDlEdjJtMW1DOUpvV0RYMzhnb2J4b0FLeUs5M2o3MGl6M1NSc1RxZ010TWoxdw?oc=5" target="_blank" rel="noopener">Transocean Ltd (Switzerland) Stock 12‑Month Price Target Raised to $6.82, Implies 47% Upside - TradingView</a> - 요약: 제목: Transocean Ltd (Switzerland) Stock 12‑Month Price Target Raised to $6.82, Implies 47% Upside - TradingView 요약 후보: Transocean Ltd (Switzerland) 관련 기사로, TradingView</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-nio">11. NIO Inc. American depositary shares each representing one Class A ordinary share (NIO)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Industrials / Auto Manufacturing</li>
+<li>종가: $2.53</li>
+<li>거래량: 37,690,780</li>
+<li>변동률: <span class="positive">+1.20%</span></li>
+<li>웹사이트: https://www.nio.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>NIO Inc. American depositary shares each representing one Class A ordinary share는 Industrials 섹터의 Auto Manufacturing 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>최근 5일 내 확인된 뉴스 없음 또는 뉴스 수집 실패</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-apvo">12. Aptevo Therapeutics Inc. (APVO)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Health Care / Biotechnology: Pharmaceutical Preparations</li>
+<li>종가: $2.53</li>
+<li>거래량: 37,410,358</li>
+<li>변동률: <span class="positive">+81.36%</span></li>
+<li>웹사이트: https://www.aptevotherapeutics.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Aptevo Therapeutics Inc.는 Health Care 섹터의 Biotechnology: Pharmaceutical Preparations 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 05:00 | Benzinga | <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPR25JRUltbkxEdWhVZmZYal9mcXVKY0Zra05aZDBweXlORnFEODdLVS10Mm5JUTZScF9nMVVOX29ISXdqaDc0OTNKNi11c1N2N3BqZGZvTGJyWjM5MlNlandEVVNUdHlKdXNGR08yWlIyNXI4c3hPVmxOeWpyRkpONV85Mkk5cVA1MXZxdWJUSndNSFVCMWo2Xy1LbGthYld1SExUNlV0SnQ1TUlmdmJyWFRsSktzTWpYX2R5Z3pkZmRMT3lDVVgyR2FLaEQ?oc=5" target="_blank" rel="noopener">Aptevo Therapeutics Soars 101%, Silexion Therapeutics Sinks 73% In Thursday&#x27;s Biggest Moves - Benzinga</a> - 요약: 제목: Aptevo Therapeutics Soars 101%, Silexion Therapeutics Sinks 73% In Thursday&#x27;s Biggest Moves - Benzinga 요약 후보: Aptevo Therapeutics Inc. 관련 기사로, Benzinga</li>
+<li>2027-01-01 00:26 | Benzinga | <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQ2xOVmtmLTJPakNudEF4b29ZbFN0N2lnY0pkZzBHdnY4NmJhYUdtdUtFZWVVbG1BSE9oblJGZGpsTDZuXzhIY2hxSnVxYnJMVWxRZEhHcFA3S0dnRmhnQ3ZyNEFPaGJybXNvZGEwekR6SElWTGJHMmZLdjJra01BOWxJb2JmMU16c2daV1BWczdvS2FNTWlzcFkzWHJNeGZ2NGJzRzN4UnlqX0lHLWZTSVpFbEdZMkYyalhLSkZuc0NOX2s?oc=5" target="_blank" rel="noopener">Dow Dips Over 250 Points; US Initial Jobless Claims Edge Higher - Benzinga</a> - 요약: 제목: Dow Dips Over 250 Points; US Initial Jobless Claims Edge Higher - Benzinga 요약 후보: Aptevo Therapeutics Inc. 관련 기사로, Benzinga</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-jblu">13. JetBlue Airways Corporation (JBLU)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Consumer Discretionary / Air Freight/Delivery Services</li>
+<li>종가: $2.91</li>
+<li>거래량: 36,903,446</li>
+<li>변동률: <span class="negative">-13.13%</span></li>
+<li>웹사이트: https://www.jetblue.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>JetBlue Airways Corporation는 Consumer Discretionary 섹터의 Air Freight/Delivery Services 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 00:24 | Seeking Alpha | <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOMUdCTmRlZ3pKT3ZFOTVua2ZrNEtjWmJKVzUtVk1OYXVJUEIwSGRONHVnZHZ1ODRWcTk4bTQ1ZTJFLUFDQnd0S2x0MXdLakNJVGpxUkx1dVF0cXEzQ2hGZnAwWk1pT2l4MmN0UjI3azZ0Zzl6NmxfcVZjSmlYU20zTWowdjdTSjdOR1ZPZ3hzRlJIbWMxMnNlZ2ZBTk5LY29IaVdlV29zR1ZNclM5dkczX3hkazZwTWc?oc=5" target="_blank" rel="noopener">JetBlue Airways retreats 9% amid rising oil prices and airline pressure (JBLU) - Seeking Alpha</a> - 요약: 제목: JetBlue Airways retreats 9% amid rising oil prices and airline pressure (JBLU) - Seeking Alpha 요약 후보: JetBlue Airways Corporation 관련 기사로, Seeking Alpha</li>
+<li>2026-12-29 23:31 | Nasdaq | <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPRzZkSHgyX1NBaUFEeEhyd3UtbjFKZ0VNU2h4VTdtc3lFVUcxelVvdnV5WG90X095MHlqOFRiTjNaT1dVVnpSb3N0cnpJaFdVRHZ4LUJ1bmpSVkVNb1ZHU05Pc2xUeVYzelowRWM2THFoSHNQejFvUGhBZzJvQ0RVTHNqRUYxZ2Y4a1AwLVVjVnpqVVZz?oc=5" target="_blank" rel="noopener">Should Investors Hold JetBlue Despite Its Higher Valuation? - Nasdaq</a> - 요약: 제목: Should Investors Hold JetBlue Despite Its Higher Valuation? - Nasdaq 요약 후보: JetBlue Airways Corporation 관련 기사로, Nasdaq</li>
+<li>2026-12-29 12:09 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPVHVLN0JTZUhERmVQTnV5QTRYLTlzTXdjMWYybE1vTkRNOFYtMGgtRng0RDl3YUdjS3RMSFNQMlJ6cVFCcWk2aDF1RUJKNllTVmxfUTRPcjJHRV9iUXE3WXV0cTBxeGR3TGg2aXJMQnhkS1QxTjdXTmF3QnVIMEFLQmJSTnlWM2ZVbXp2RXRGTlctdUZKdGh4SXN6N0Q0bFhJWlE?oc=5" target="_blank" rel="noopener">JetBlue (JBLU) Shares Are Suddenly Losing Altitude. Here’s Why - Yahoo Finance</a> - 요약: 제목: JetBlue (JBLU) Shares Are Suddenly Losing Altitude. Here’s Why - Yahoo Finance 요약 후보: JetBlue Airways Corporation 관련 기사로, Yahoo Finance</li>
+<li>2026-12-30 23:55 | Quantisnow | <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNWFphLXQ5UzA1UnZlM3A5NzR6NUlUZXM3RzNLS0xNWGNWN1pxdWZjZS02Y2pTQzJYYzNkMjBCZUxQSjVLSDZPQTlxbHpkdlBUZVFqcDgxQkFuTGZUWXpnT09Nd3JoalFKdVVTbURCdHlwZjE0YjFtbjdEak5pdVV4Q1dxQkxkRGRYZHlOcUw4Wjd2eWxEV3Jr?oc=5" target="_blank" rel="noopener">JetBlue Airways (JBLU): Officer Carol Clements plans to sell 2,000 JBLU shares - Quantisnow</a> - 요약: 제목: JetBlue Airways (JBLU): Officer Carol Clements plans to sell 2,000 JBLU shares - Quantisnow 요약 후보: JetBlue Airways Corporation 관련 기사로, Quantisnow</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-onds">14. Ondas Inc. (ONDS)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Technology / Radio And Television Broadcasting And Communications Equipment</li>
+<li>종가: $4.83</li>
+<li>거래량: 35,966,737</li>
+<li>변동률: <span class="negative">-1.23%</span></li>
+<li>웹사이트: https://www.ondas.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Ondas Inc.는 Technology 섹터의 Radio And Television Broadcasting And Communications Equipment 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-29 04:52 | 24/7 Wall St. | <a href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZDJ0dkstZnJBdFVncl9hTTliSFYxQ3FsT0F1YWFXOWJTVXYxWl9CNkZhWVpmOHhESGFZUjNWaDdKSVVVd0ttQ2VsY05aSEdaWS1RQkZWOW9aSFVFaVFfNjczbXMzRVYycEJGVWhrM0FjNzZXMzQ5RnR0N1BXdy1pdkQ0ODZYRVJGY2hleWx3ZnBLZ2cyWVJKZHNGMEtSUzJ5Nk1nekRPN29HaHJqSmt3M0I1YlQzcmNkTUlEdkZqQ296V19oSFJFZ1lKeXBBdC1ldjRkVEphNGE1bll1RWFLLW5ERVJFci1CQWt4LVcxSQ?oc=5" target="_blank" rel="noopener">Ondas Is Up 18% in a Week but Still Down 49% This Year After Winning a Counter-Drone Contract. Can ONDS Hit $6 by 2027? - 24/7 Wall St.</a> - 요약: 제목: Ondas Is Up 18% in a Week but Still Down 49% This Year After Winning a Counter-Drone Contract. Can ONDS Hit $6 by 2027? - 24/7 Wall St. 요약 후보: Ondas Inc. 관련 기사로, 24/7 Wall St.</li>
+<li>2026-12-29 00:37 | NewsBreak: Local News &amp; Alerts | <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPNXdqTmZUOVRpdnN5emo3czNXV3JTX0xwZk5mQ093WUlETFowd3hfc2FhN1FZck9oQ2dJNWJZZWFfZ181NlZING51UHRJdk1aMVEtdkpnUjlhR0p3bVd1d05vTDZheDR6LUkyUW5FYkROTVVjV2JFSFRvQnZtaGJmLTcxV09BbC1fQjZqazZoX2xIOGZYVlR4ZF8yTE5WSGtBd0dZQ2dYSzJrVlgxNDdsOEdDNDNTOFYwNUJRcjR2c3ZsSG5RMzdVbEh4SUE0SGc?oc=5" target="_blank" rel="noopener">Ondas vs. AeroVironment: Which Drone Stock Is the Better Buy? - NewsBreak: Local News &amp; Alerts</a> - 요약: 제목: Ondas vs. AeroVironment: Which Drone Stock Is the Better Buy? - NewsBreak: Local News &amp; Alerts 요약 후보: Ondas Inc. 관련 기사로, NewsBreak: Local News &amp; Alerts</li>
+<li>2026-12-29 02:42 | TradingView | <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQaXA1QWZPZFhtVW9kVk9zM292VVM3RWIzR1hqRmxOdmllQ1E0QzBCOTZEcWQ1ajYxVm84a21EdDMxc1R5ZlZlMkVuM1drREJ4WVFqR2hXdzJjd1NzZk9RdHctNjAzZGtsZ3AyXzF4M3ZNT2ctUUpieTFJbkhwOUtpWTF6Z21PREFiS05fRlFMeE5nR1NQUUtMbWZ6ZGxSRVk?oc=5" target="_blank" rel="noopener">What&#x27;s Going On With Ondas Stock Monday? - TradingView</a> - 요약: 제목: What&#x27;s Going On With Ondas Stock Monday? - TradingView 요약 후보: Ondas Inc. 관련 기사로, TradingView</li>
+<li>2026-12-30 00:17 | Benzinga | <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUk1uTnI1b2hsaFROQnpjUnpISEZCZkQ5MC1XQlkyN1gxLVlLLVJsbmFLbUZaTmRFNnpNWXJHekI4SlB0MUMxN1prMWZrbXJXSkpJTFd4cHVzRVFnWHdOQjNEZVZ5QjVRQldxMjRNaC1iTnBZNUlCZngtSnBpNXI4U25aaUlzVXA4UzdFckw2ZHhxcFBXaWJUVHZGd016aXQ4cnFDY1ozcVBJbDlzejZPbVQ1cHFJYll5b0NMTzkyRndldw?oc=5" target="_blank" rel="noopener">Ondas Stock Climbs on $15 Million Order for Combat-Tested Robots - Benzinga</a> - 요약: 제목: Ondas Stock Climbs on $15 Million Order for Combat-Tested Robots - Benzinga 요약 후보: Ondas Inc. 관련 기사로, Benzinga</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-dfli">15. Dragonfly Energy Holdings Corp. (NV) (DFLI)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Miscellaneous / Industrial Machinery/Components</li>
+<li>종가: $5.15</li>
+<li>거래량: 34,907,538</li>
+<li>변동률: <span class="positive">+28.75%</span></li>
+<li>웹사이트: https://www.dragonflyenergy.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Dragonfly Energy Holdings Corp. (NV)는 Miscellaneous 섹터의 Industrial Machinery/Components 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>최근 5일 내 확인된 뉴스 없음 또는 뉴스 수집 실패</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-ccc">16. CCC Intelligent Solutions Holdings Inc. (CCC)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Technology / Computer Software: Prepackaged Software</li>
+<li>종가: $7.76</li>
+<li>거래량: 34,834,630</li>
+<li>변동률: <span class="positive">+0.26%</span></li>
+<li>웹사이트: https://www.cccis.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>CCC Intelligent Solutions Holdings Inc.는 Technology 섹터의 Computer Software: Prepackaged Software 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-31 08:35 | Quantisnow | <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNRUllUERvX0tsOWE1VFZ0YmJwZGZvMVV1QjhxWExUREhxZDhPYVJfR3VndjBZeWQzUkdiOXlxU3k0N2R4VndCUl9GRVoyc1NHTU5KRHFsaHZfRFZxU3ZLVXpMSllCNHU1S01QQ3NZbjhUNmJETE0xZVpaNE5NdGtRMjdyckxVczg3WVJrcXdVWmhvQURnczBZNDhZRm9nSHN4Yl9ZbkVUenozajdRT09zRg?oc=5" target="_blank" rel="noopener">CCC stockholders approved the $7.75 per share cash buyout by GTCR and Elliott; closing expected around Jan 4, 2027 - Quantisnow</a> - 요약: 제목: CCC stockholders approved the $7.75 per share cash buyout by GTCR and Elliott; closing expected around Jan 4, 2027 - Quantisnow 요약 후보: CCC Intelligent Solutions Holdings Inc. 관련 기사로, Quantisnow</li>
+<li>2026-12-31 06:05 | Yahoo! Finance Canada | <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOcXpxUVZsTm1ndXpkcGVzLTh0UzFuaE5uaEhoZko5eU51ZEY1MW4zZk9LcUlWRGFpcGhnZHp1VU80SXhiVWRvQl9WaHloVFRnWml1SzJza3hxWklwN2Z1VDJOX2Z2LXJnX1dFVEdZRlZGcFNpdjJiZjYyemZNaWFveVdaZHl0TURVSHViUWd5WGFwNVNiS25vd0xMMA?oc=5" target="_blank" rel="noopener">CCC Intelligent Solutions Stockholders Approve Acquisition by GTCR and Elliott - Yahoo! Finance Canada</a> - 요약: 제목: CCC Intelligent Solutions Stockholders Approve Acquisition by GTCR and Elliott - Yahoo! Finance Canada 요약 후보: CCC Intelligent Solutions Holdings Inc. 관련 기사로, Yahoo! Finance Canada</li>
+<li>2026-12-31 06:05 | TradingView | <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxPLUNMcTRyQlRFdUpFTmZhazRtVzBoQWtHVFp4VU1LdGUwell3WkQzeDNpUTc2Wnd3cEJpLUpabVI1UHpFT09GYVBQMGd3ZnBrMkJydHR0MnFDT0NmUTktUVBTZUd5T2hKNlc2SXRKWGR5OTVmYmFISnk3bWNyWVc3bTk2RlZqVHQ0VGJlQzRmVEVwLWQyS2s0cWxSRnp2UTNjQ05QRUhjc0I0RE1fcWFyMFZrNm12bG9pNlN2YkxLSGhLMTd0Q21rRXNmU3JhXzdCaDVmT29TY081SWNyc0xUYw?oc=5" target="_blank" rel="noopener">CCC Intelligent Solutions Holdings Inc. (CCC) Stockholders Approve $7.75-Per-Share Merger - TradingView</a> - 요약: 제목: CCC Intelligent Solutions Holdings Inc. (CCC) Stockholders Approve $7.75-Per-Share Merger - TradingView 요약 후보: CCC Intelligent Solutions Holdings Inc. 관련 기사로, TradingView</li>
+<li>2026-12-31 07:42 | marketscreener.com | <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVlRqMi1sc21XdXJ1c2labWdDU09temNsczJ5cjAwYkxONjlLcm5ncWFjM2JSMzlNMUM1N3RQT3dtaWpLYkZoamZIdjJadi03ampaRmlTdFZaakxfWXNiNC1HbUJ6ZGo5N1poVWRRVC1ZTUhIc1p1c2c0Wm1zTXNJSEZZMFFTa1Z2Qm5qX1VZUzNYWlIzWXRNTmQ1dUtDMzc0dS1EUF9rQXktNkFpdXo4Qi1GeU4zNkhyZUR0RTV2ZzJ1NVF2VUw1bnl6M0Zwb2NNWUZyYmdVTzIyb3I0VjlhTGJXUDVFckE?oc=5" target="_blank" rel="noopener">CCC Intelligent Solutions stockholders approve the company&#x27;s acquisition by GTCR and Elliott, with closing expected on or around January 4, 2027 - marketscreener.com</a> - 요약: 제목: CCC Intelligent Solutions stockholders approve the company&#x27;s acquisition by GTCR and Elliott, with closing expected on or around January 4, 2027 - marketscreener.com 요약 후보: CCC Intelligent Solutions Holdings Inc. 관련 기사로, marketscreener.com</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-cifr">17. Cipher Digital Inc. (CIFR)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Finance / Finance: Consumer Services</li>
+<li>종가: $6.22</li>
+<li>거래량: 34,823,493</li>
+<li>변동률: <span class="negative">-2.96%</span></li>
+<li>웹사이트: https://www.cipherdigital.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Cipher Digital Inc.는 Finance 섹터의 Finance: Consumer Services 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2027-01-01 07:00 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQMUNHeXVVV1J5QUhUeEkwMG10dXMyVXVSSHc2NkdjME9GOTNtMFZ3VUMxX3FYT2ZjSjNlelFMY250QTFkNU8xemhuQlltZWpNWUtJZnJyVF9WQmxMVmtONGR0NllRMFZfZGZBX0ZTdndPTkZwc2l1YURGUk1GektSR0RMMnVfUGlpdE1GQUxndDJkcEVYTTFqT01GdFdrZw?oc=5" target="_blank" rel="noopener">Cipher Digital Inc. (CIFR) Declines More Than Market: Some Information for Investors - Yahoo Finance</a> - 요약: 제목: Cipher Digital Inc. (CIFR) Declines More Than Market: Some Information for Investors - Yahoo Finance 요약 후보: Cipher Digital Inc. 관련 기사로, Yahoo Finance</li>
+<li>2026-12-31 02:39 | Benzinga | <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOZVV5TXJtdVRTamdFWTJiY2l3THBHMDU5Vkl4VGh3TG9HMTFmSk5LOWlZeVFvNXh4S0txNk1WdENPRGN4S3E5ZFVWejcyRFlxMHBJTWZUY3FweDNvbExvc1ZEb3FTUlphZXQwRE85akU1UnJiQVE2V2xXME1ibHl1ZkxEaW5zMGxnS0lXd04yQzBpcXZCN1pTemZraHRHMVQxcDFoTXpnUG15Tk0zc0E?oc=5" target="_blank" rel="noopener">Why Is Cipher Digital Stock Falling on Wednesday? - Benzinga</a> - 요약: 제목: Why Is Cipher Digital Stock Falling on Wednesday? - Benzinga 요약 후보: Cipher Digital Inc. 관련 기사로, Benzinga</li>
+<li>2026-12-30 16:20 | TradingView | <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQklCZzNLRkM1X3Bnd1Z6SG5kRl83d1VCdjN3RjdvN2hfUE5rTGZQSUFjV1JLY2VSX2kwb3FIUlBtZV9FVE12UTE1dFYtVTNwb19CeXpON19wWGFsX19fUExrVnVwSlhNMzItNkl1TXdYUTREYUV1NndTZlVYei1YRGFEc3RNMkx5bG40ZmhPbEg0VkY4NWt5emdIZHZFRFRESm80Yl9ZdFNPQVNMdU96eFJRODJPcGc4WHdFTnNhbUY0N3RmbkRtVFgwLXF1UDlNamp1NHJTYnRONmM?oc=5" target="_blank" rel="noopener">Cipher Digital Inc. Stock 12‑Month Price Target Raised to $22.27, Implies 225% Upside - TradingView</a> - 요약: 제목: Cipher Digital Inc. Stock 12‑Month Price Target Raised to $22.27, Implies 225% Upside - TradingView 요약 후보: Cipher Digital Inc. 관련 기사로, TradingView</li>
+<li>2026-12-30 11:35 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOQjFFQ1RnS1R3Y1lhMXNrMzVaYlN0MjljYVlld2RQMXVtaGVDbjdYNTZURURudzlMZmlNZ3FrbzlScThEUzZfQVZXV25DcUQydGpCMG12ZUpybzB5bjh5dmt5WUpvWmd0OHNaMjVsNGQ5dHpBNXptMWpsQ0dyd1hxa081blhxV21JQ3hnYTFUV1ZmUFNBN2ZLak5kajN0dw?oc=5" target="_blank" rel="noopener">Why Investors Just Dumped Cipher Digital (CIFR) Before New Year - Yahoo Finance</a> - 요약: 제목: Why Investors Just Dumped Cipher Digital (CIFR) Before New Year - Yahoo Finance 요약 후보: Cipher Digital Inc. 관련 기사로, Yahoo Finance</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-wulf">18. TeraWulf Inc. (WULF)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Finance / Finance: Consumer Services</li>
+<li>종가: $9.54</li>
+<li>거래량: 34,552,769</li>
+<li>변동률: <span class="negative">-2.55%</span></li>
+<li>웹사이트: https://www.terawulf.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>TeraWulf Inc.는 Finance 섹터의 Finance: Consumer Services 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-30 08:29 | Quantisnow | <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxObDh3enZBQXpvSFF2cl96aVVKbzlRZlhJRzh6VFI0OVE5R3B0ZlNzVi11aXU3M2JBUTh2WEJldFhYeGZZTWwxQk5MTzZUX2xvX0E5S3AtWnRlLTFMUnd0X29RbGVFcUZqaEpQb25EeTNKYUV6VW10NF9QdVUxdnZEVDdDUQ?oc=5" target="_blank" rel="noopener">WULF: Officer proposes sale of 500,000 TeraWulf shares - Quantisnow</a> - 요약: 제목: WULF: Officer proposes sale of 500,000 TeraWulf shares - Quantisnow 요약 후보: TeraWulf Inc. 관련 기사로, Quantisnow</li>
+<li>2026-12-31 02:10 | Benzinga | <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQUFNuTU1WWDV2elR6V2NRcmEyWGpGT0c1ZEcyRGVoLWRXaVlpcDc0ck5ac3RmY3lDR0N4ZmluNVN3Z3hHUXFUR3FPa3g1WllmSjlMeHE3WGZPczhUd0VwWmdnYWJmaExtV1VpLWVZTS1oM2h1ejRjRXR3UGIyYWw3b1JzZlZVLWJFbGtSSHFZc2R1SFg5cExyeWRvNkFHMVFkZXV2Vw?oc=5" target="_blank" rel="noopener">TeraWulf Shares Drop After CEO Stock Sale - Benzinga</a> - 요약: 제목: TeraWulf Shares Drop After CEO Stock Sale - Benzinga 요약 후보: TeraWulf Inc. 관련 기사로, Benzinga</li>
+<li>2026-12-30 16:20 | TradingView | <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZXN0S2VFMmlhQWlVU3J1Q2FOWEFJV3pKLW1LbWlyOElBaHVEYWZkZVM1WkotOE5pWXRxUERCN2hudzlzblJiSy1OQ09GZWJIWmdWX0NtSjZRUkV5Wlh1ZHZmWjBJYmlNOGFxN2ZZWDM1emt1cHhZUGpVSnZlT2hzWnd6MmxjZV82aEVyUGQyZkZEeGk0ZUg0TVh3azVYYVBTN2xfemNIV3FVLW5nSW5zWDlCUGlzVHNPNXAwQXJXV1hlV09mLWhQU3BGd3VJWGhlbGZz?oc=5" target="_blank" rel="noopener">TeraWulf Inc. Stock 12‑Month Price Target Raised to $24.04, Implies 127% Upside - TradingView</a> - 요약: 제목: TeraWulf Inc. Stock 12‑Month Price Target Raised to $24.04, Implies 127% Upside - TradingView 요약 후보: TeraWulf Inc. 관련 기사로, TradingView</li>
+<li>2026-12-31 07:35 | BigGo Finance | <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE92SVlaQlFVZEY4NXo0N3RHMXVEZHZoTVhzNXljbU1aRlZza1ZOZ0JJbzlDcmpaRGNFMmFVbV9JM1pTWTh5MDlLVjdGaVR4c3lvUTVmb0U2dVZHc1Rwd1NIR09IM3djaUZuWV9icUd4WFBxdTZYeFE?oc=5" target="_blank" rel="noopener">TeraWulf CEO Sells $5M in Shares, Says Sale Tied to Taxes, Not Faith in Company - BigGo Finance</a> - 요약: 제목: TeraWulf CEO Sells $5M in Shares, Says Sale Tied to Taxes, Not Faith in Company - BigGo Finance 요약 후보: TeraWulf Inc. 관련 기사로, BigGo Finance</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-snap">19. Snap Inc. Class A (SNAP)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Technology / Computer Software: Programming, Data Processing</li>
+<li>종가: $5.66</li>
+<li>거래량: 33,068,228</li>
+<li>변동률: <span class="negative">-4.07%</span></li>
+<li>웹사이트: https://www.snap.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>Snap Inc. Class A는 Technology 섹터의 Computer Software: Programming, Data Processing 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-31 02:23 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxORlNDM3doSnFCUExRdmZJZ3VLOHI2MkExbnF6bGRZNWtEY3AzRndSU1NhTDJWTnB4UmtJblBvZlIxS1lWLUpQeWtPLS1NSGQxdUp3UzhEVzlRa0xVTWlBRVhua091MEUtQlJLSzgyb2FuaE9XYWZDdGtLbGpVRG9uZy1RSkJQTzh1OTdZUER4SjViVTBPd3BHLXk4RWtBVTFxNW5BdTEyZjExWTh0ZGJ2RjBSTUt6Q09WR0tEVU90ZGtrUWM?oc=5" target="_blank" rel="noopener">Investors shrug off Snapchat&#x27;s settlement of up to $500 million - Yahoo Finance</a> - 요약: 제목: Investors shrug off Snapchat&#x27;s settlement of up to $500 million - Yahoo Finance 요약 후보: Snap Inc. Class A 관련 기사로, Yahoo Finance</li>
+<li>2026-12-30 23:18 | Seeking Alpha | <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNdkg3aVloUHNwY3lIeTZfUWZzNm4wZHZIT1lCSVJhNG9lSjI4VXluTndDUGkzNVNNMlU1Nm1meXA4c0hobnFOczMzZTNDa0pQRXRYVDZTVHVXN0JFbUtuZHowNEFTVElld3M1WWVzZEU0N09TQ2VXdVBSNFF5czlJWXFDendBTVpNUFZRbFRKLUJBZklPeENIZjN0Y0pHb3M?oc=5" target="_blank" rel="noopener">Snapchat: Investable But Not My Favorite Risk Capital Play (NYSE:SNAP) - Seeking Alpha</a> - 요약: 제목: Snapchat: Investable But Not My Favorite Risk Capital Play (NYSE:SNAP) - Seeking Alpha 요약 후보: Snap Inc. Class A 관련 기사로, Seeking Alpha</li>
+<li>2026-12-31 20:03 | The Motley Fool | <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOdXo5ZlI4SWt3WHAtdlk1RXFoYkFVaXVOOU4yY0RWSkxhM0RqbG1vTTVDMTdzUThFWUdrZWNZLWJsU2xvR1MxX2dwNUwwb0trbk52bUN0bk5IVjVnNlhlTjRrTGZsc3l4dUNRWVRyZm5rMXpPT19OTDhrNEx1OHoxNnBIbV9YVXlESGItSVlZS2loRUxpZHB1VDNmSm1LMkRPQVFBTjBRaC14N1J5Ukhz?oc=5" target="_blank" rel="noopener">Snap to Pay up to $500 Million to Settle Lawsuit Over Young Users - The Motley Fool</a> - 요약: 제목: Snap to Pay up to $500 Million to Settle Lawsuit Over Young Users - The Motley Fool 요약 후보: Snap Inc. Class A 관련 기사로, The Motley Fool</li>
+<li>2026-12-31 00:43 | Benzinga | <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOcldLXzk3Sm45amtnUmQzRzVPNmsxLW9oRVNZdVVNbloybjdqWDlVd0pNSDI0OEdBSTNQNkJmM29TSDRHSFExSU44QTJLSDhCWVpyY0c4YmN5U01XY0hQdVEzREZsOTZLQ2szVmExdlNiVFJJMFZNenZSeGxJa1BzQ2ZkbGdLREJ5Rm03Rzk2d0pLTTllU2NLdVNpc0F2NDlwMFgxaDFoczN2bldHXzM0QkxEcGNPSmRjVHdXag?oc=5" target="_blank" rel="noopener">Snap Agrees to Pay Up to $500 Million in Teen Safety Settlement - Snap (NYSE:SNAP) - Benzinga</a> - 요약: 제목: Snap Agrees to Pay Up to $500 Million in Teen Safety Settlement - Snap (NYSE:SNAP) - Benzinga 요약 후보: Snap Inc. Class A 관련 기사로, Benzinga</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+<h3 id="stock-agnc">20. AGNC Investment Corp. (AGNC)</h3>
+<ul>
+<li>거래소: US listed</li>
+<li>섹터/산업: Real Estate / Real Estate Investment Trusts</li>
+<li>종가: $7.89</li>
+<li>거래량: 31,075,171</li>
+<li>변동률: <span class="positive">+0.13%</span></li>
+<li>웹사이트: https://www.agnc.com</li>
+</ul>
+<p><strong>회사 개요</strong></p>
+<p>AGNC Investment Corp.는 Real Estate 섹터의 Real Estate Investment Trusts 업종에 속한 미국 상장 기업입니다. 자동 번역 API 키가 없어 원문 회사 설명 전체 번역은 생략됐지만, 보고서 생성은 정상 진행됐습니다.</p>
+<p><strong>최근 5일 뉴스</strong></p>
+<ul>
+<li>2026-12-31 23:38 | Yahoo Finance | <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOd3RiWndtOHVWUTdGYy1QNk95SS1RQkFQUVdlcG5FT0EwUFhwRDVUbkp1WVpGclFXcElhWjdSYXZFMW5ha0RKZXFidUhvWEtIT0xIMkNUcjY0SUc1U1pDazdpSkk2MEtVM1ZlUFZIb1VDM1ZtUDl1QVJ4ZFA0UHQyaGZxU0drVkhqb3ZyREpiWUNDamNT?oc=5" target="_blank" rel="noopener">Warning: These 4 ‘10%+ Yield’ Stocks Are Dividend Traps Waiting to Happen - Yahoo Finance</a> - 요약: 제목: Warning: These 4 ‘10%+ Yield’ Stocks Are Dividend Traps Waiting to Happen - Yahoo Finance 요약 후보: AGNC Investment Corp. 관련 기사로, Yahoo Finance</li>
+<li>2026-12-31 03:47 | 24/7 Wall St. | <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxQNVlJMHd0NDF1ZjNIZG9BdzI3dU1hb0ZLaDFWYkx3QkpGQllGaU81N3dUQXlsWkNRSXVfSlBFSHlJbk5OQjZzbXM5d1h3MXVQcV9ndU81eUdLclg0QlUzV1NHTTFjR09sZ3kxblh6Z2c2MEZVelBtellWMF9BTkxHS3ZjNWU1ZWtYR2VwM2g3V1NQQ3ZyNmgxSm5DMFp2MUdaMUZ4NFFtY3FMNXhTY201YzFhZmFIUS1MNEdNM2dDc1lVRnhSWk4xbEY5UXltY2tsVVgtSlQtQnMtdTYw?oc=5" target="_blank" rel="noopener">Want $1,000 a Month In Passive Income? These 3 Dividend Stocks Could Get You There for Less Than $115,000 - 24/7 Wall St.</a> - 요약: 제목: Want $1,000 a Month In Passive Income? These 3 Dividend Stocks Could Get You There for Less Than $115,000 - 24/7 Wall St. 요약 후보: AGNC Investment Corp. 관련 기사로, 24/7 Wall St.</li>
+<li>2027-01-01 19:26 | The Motley Fool | <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNWTVxNkVYVS1LSDdBTUtRc3QtVUlpTko2bWd3clZzOXJKOFI0eHhxNEl5cHhHUENzNjkyOWlnaGkzcXZtSHE0d1hCNDVfMkcxSUo2MVpnV2tqY3pNeVZ1dUpubm5EeHBfUGFkd1JnemtBclVQTF9MNi1ObXJYeHd0TlYzYllGS3NuNWNpRWxIVkNJXy1vZ3F3N3FIM0R5VmxPMEln?oc=5" target="_blank" rel="noopener">4 Financial Stocks to Buy That Cost Less Than $100 Combined - The Motley Fool</a> - 요약: 제목: 4 Financial Stocks to Buy That Cost Less Than $100 Combined - The Motley Fool 요약 후보: AGNC Investment Corp. 관련 기사로, The Motley Fool</li>
+<li>2026-12-30 03:23 | Seeking Alpha | <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPZ1JMUWVCdkRlVi01V2Y0bE9rVGt4VWtmTjlZMWtZMVJkNXlJRTJOVmJub29iU1dLTmNhdmZQVzhRai1DUHNPSHQwMUFUc3lsanp4cmhpcXB2UFh2TVFVXzN5SmFlbUhad0dFLXNCQ25ZMVlOUWRrREhhSDV0bXBZakxQX3haV1dwR3RrcHNyS1Z0Rlp1dWJuZll0UW5hYWN5NlB3?oc=5" target="_blank" rel="noopener">AGNC: Decade-Long Preferred Outperformance Likely To Continue - Seeking Alpha</a> - 요약: 제목: AGNC: Decade-Long Preferred Outperformance Likely To Continue - Seeking Alpha 요약 후보: AGNC Investment Corp. 관련 기사로, Seeking Alpha</li>
+</ul>
+<p><strong>최근 공시/실적 발표</strong></p>
+<ul>
+<li>최근 5일 내 확인된 실적 발표/관련 공시 없음</li>
+</ul>
+          </article>
+        </section>
+        
+</body>
+</html>
